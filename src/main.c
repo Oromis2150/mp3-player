@@ -1,10 +1,18 @@
+/* Standalone GPIO bring-up. Build with optimization for avr-libc delays. */
 #include "ports.h"
-#include <avr/io.h>
+#include <util/delay.h>
 
-int main() {
+int main(void)
+{
     Init_Ports();
 
-    while (1) {
+    for (;;) {
+        PORTB &= (uint8_t)~GRN_LED;
+        PORTB |= RED_LED;
+        _delay_ms(500);
 
+        PORTB &= (uint8_t)~RED_LED;
+        PORTB |= GRN_LED;
+        _delay_ms(500);
     }
 }

@@ -1,18 +1,26 @@
 #ifndef PORTS_H
 #define PORTS_H
 
-#define TRUE    (0x01)
-#define FALSE   (0x00)
+#include <avr/io.h>
+
+/* Port B masks             Pro Mini header / function */
+#define RED_LED      _BV(PB0)   /* D8  external red LED, active high */
+#define GRN_LED      _BV(PB1)   /* D9  external green LED, active high */
+#define LED_MASK     (RED_LED | GRN_LED)
+
+/* Port C masks */
+#define OLED_SDA     _BV(PC4)   /* A4  TWI data */
+#define OLED_SCL     _BV(PC5)   /* A5  TWI clock */
+
+/* Port D masks. RX and TX are named from the ATmega's perspective. */
+#define UART_RX      _BV(PD0)   /* D0  FTDI TX or DFPlayer TX */
+#define UART_TX      _BV(PD1)   /* D1  FTDI RX or DFPlayer RX */
+#define BTN_PREV     _BV(PD2)   /* D2  previous, switch to GND */
+#define BTN_SELECT   _BV(PD3)   /* D3  select or play/pause, switch to GND */
+#define BTN_NEXT     _BV(PD4)   /* D4  next, switch to GND */
+#define PLAYER_BUSY  _BV(PD5)   /* D5  low during playback */
+#define BUTTON_MASK  (BTN_PREV | BTN_SELECT | BTN_NEXT)
 
 void Init_Ports(void);
-void Init_PortB(void);
 
-#define DDRB    (*((volatile unsigned char *) 0x24)) // Direction (1 = OUT, 0 = IN)
-#define PINB    (*((volatile unsigned char *) 0x23)) // Input Pins (READ)
-#define PORTB   (*((volatile unsigned char *) 0x25)) // Output/Pull-Up (WRITE)
-
-#define TEST_RED_LED        (0x01) // B.0 TEST LED
-#define TEST_GRN_LED        (0x02) // B.1 TEST LED
-#define TEST_BLU_LED        (0x04) // B.2 TEST LED
-
-#endif /* PORTS_H */
+#endif
